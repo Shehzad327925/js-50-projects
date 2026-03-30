@@ -1,0 +1,247 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    /* Professional background image from Unsplash */
+    background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') no-repeat center center/cover;
+}
+
+/* ===== DARK OVERLAY ===== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 1;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ===== CLOCK CARD WITH CLEAN GLASSMORPHISM ===== */
+.clock-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px) saturate(180%);
+    border-radius: 24px;
+    padding: 60px 80px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle border glow on hover - professional */
+.clock-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== TITLE ===== */
+.title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* ===== CLOCK DISPLAY - PROFESSIONAL & CLEAN ===== */
+.clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 5.5rem;
+    font-weight: 500;
+    color: #ffffff;
+    /* Removed all the glowing/shiny effects */
+    letter-spacing: 6px;
+    margin: 20px 0;
+    transition: color 0.3s ease;
+    line-height: 1;
+}
+
+.clock-card:hover .clock {
+    color: #f0f0f0;
+}
+
+/* ===== DATE & DAY ===== */
+.date {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 15px 0 10px 0;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.day {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* ===== FORMAT TOGGLE BUTTON - PROFESSIONAL ===== */
+.format-toggle {
+    font-family: 'Inter', sans-serif;
+    padding: 14px 32px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.format-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.format-toggle:active {
+    transform: translateY(0);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.813rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.highlight {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .clock-card {
+        padding: 50px 40px;
+    }
+    
+    .clock {
+        font-size: 3.5rem;
+        letter-spacing: 4px;
+    }
+    
+    .title {
+        font-size: 0.75rem;
+    }
+    
+    .date {
+        font-size: 1rem;
+    }
+    
+    .day {
+        font-size: 1.25rem;
+        letter-spacing: 2px;
+    }
+    
+    .format-toggle {
+        padding: 12px 28px;
+        font-size: 0.813rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .clock {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .clock-card {
+        padding: 40px 30px;
+    }
+    
+    .title {
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+    }
+    
+    .date {
+        font-size: 0.875rem;
+    }
+    
+    .day {
+        font-size: 1.125rem;
+    }
+}
+
+/* ===== ADDITIONAL PROFESSIONAL TOUCHES ===== */
+/* Smooth font rendering */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles for accessibility */
+.format-toggle:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
